@@ -1,0 +1,525 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+.sidebar{
+    /* 1. Change solid black to match the semi-transparent overlay */
+    background-color: rgba(15, 15, 15, 0.90);
+    
+    /* 2. Blurs the content passing behind the sidebar */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: fixed;
+    left: 0px;
+    width: 80px;
+    height: 100%;
+    z-index:35;
+    
+}
+.header{
+    /* 1. Change solid black to match the semi-transparent overlay */
+    background-color: rgba(15, 15, 15, 0.90);
+    
+    /* 2. Blurs the content passing behind the sidebar */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: white; 
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    height: 114px;
+    z-index: 30;
+    
+}
+.video_body{
+    padding-top: 112px;
+    padding-left: 80px;
+}
+.row_1, .row{
+   background-color: #0f0f0f;
+   height: 300px;
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr;
+}
+.column, .col1{
+    background-color: #0f0f0f;
+    height: 300px;
+}
+.column, .col2{
+    background-color: #0f0f0f;
+    height: 300px;
+}
+.column, .col3{
+    background-color: #0f0f0f;
+    height: 300px;
+}
+.row_2{
+    background-color: #0f0f0f;
+    height: 300px;
+}
+.shorts{
+    background-color:rgb(126, 100, 100);
+    height: 400px;
+}
+
+/** sidebar **/
+.sidebar {
+    background-color: #000000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 100%;
+    z-index: 35;
+
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* Centers the icon containers perfectly horizontally */
+    padding-top: 0px;       
+    gap: 0px;                /* INCREASE OR DECREASE THIS to change the distance between icons */
+}
+
+/* Base structural styles for the icon container circles */
+.menu_bar, .home, .shortss, .sub {
+    height: 70px;
+    width: 50px;
+    display: flex;
+    justify-content: center;  /* Centers the icon inside the container horizontally */
+    align-items: center;      /* Centers the icon inside the container vertically */
+    border-radius: 2%;       /* Makes the hover background effect a perfect circle */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu_bar:hover, .home:hover, .shortss:hover, .sub:hover {
+    background-color: rgba(255, 255, 255, 0.2); /* Clean, modern semi-transparent hover effect */
+}
+
+/* Simply style the icons directly without using destructive margins/paddings */
+.menu_icon i, .home_icon i, .shorts_icon i, .sub_icon i {
+    font-size: 20px;
+    color: white;
+}
+
+.sub_icon i{
+    margin-left: 18px;
+}
+.side p{
+    font-size: 0.65rem;
+    font-weight: lighter;
+    color: white;
+}
+.side{
+    gap: 10px;
+}
+/** header 1 **/
+.logo {
+    width: 120px; /* Use a fixed pixel width instead of % to keep it stable */
+    height: 100%;
+    margin-left: 90px; /* Pushes it right so it doesn't hide behind the green sidebar */
+    display: flex;
+    align-items: center;
+}
+
+.logo_icon {
+    background-image: url("logo.png");
+    width: 100%;       /* Takes full width of the .logo container */
+    height: 40px;      /* Give it an explicit height matching a standard header logo */
+    background-size: contain;     /* Forces the image to scale perfectly without cropping */
+    background-repeat: no-repeat; /* Prevents the logo from tiling */
+    background-position: center;  /* Centers the image asset inside the div */
+}
+/** header center **/
+/* --- Center Section Container (Search & Mic) --- */
+.header_center {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 1 600px; /* Limits the search bar from getting too wide on large screens */
+}
+
+/* --- The Rounded Search Input Box + Button Wrapper --- */
+.search_container {
+    display: flex;
+    width: 100%;
+    background-color: #121212;
+    border: 1px solid #303030;
+    border-radius: 40px; /* Gives it those classic pill-shaped rounded edges */
+    overflow: hidden; /* Keeps the inside input and button corners clipped rounded */
+}
+
+/* --- The Text Typing Box --- */
+.search_input {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 0 16px;
+    font-size: 16px;
+    height: 40px;
+}
+
+/* Styles the placeholder text color inside the input */
+.search_input::placeholder {
+    color: #888888;
+}
+
+/* --- The Search Magnifying Glass Button --- */
+.search_btn {
+    background-color: #222222;
+    border: none;
+    border-left: 1px solid #303030;
+    color: white;
+    width: 64px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search_btn:hover {
+    background-color: #272727;
+}
+
+/* --- The Separate Microphone Circular Button --- */
+.mic_btn {
+    width: 40px;
+    height: 40px;
+    background-color: #222222;
+    border-radius: 50%; /* Makes it a perfect circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0; /* Prevents the circle from squishing when window shrinks */
+}
+
+.mic_btn:hover {
+    background-color: #303030;
+}
+/** header right **/
+.header_right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.create_btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #222222;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
+.create_btn:hover {
+    background-color: #303030;
+}
+
+.bell_btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+}
+.bell_btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.profile_avatar {
+    width: 32px;
+    height: 32px;
+    background-color: #db4437; /* Red profile color profile background */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+.header_1{
+    display: flex;
+    justify-content: space-between;
+    margin-top: -10px;
+}
+/** header 2 **/
+.box{
+    color:#222222;
+    width: max-content;
+}
+.header_2{
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 100px;
+}
+.tag {
+    width: max-content;       /* Shrinks/grows the width to fit the text exactly */
+    height: 32px;
+    background-color: #272727; /* Dark gray for unselected tags */
+    color: #ffffff;
+    padding: 0 12px;          /* Side padding inside the pill around the text */
+    border-radius: 8px;       /* Smooth rounded corners for the YouTube look */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+/* Hover effect for unselected tags */
+.tag:hover {
+    background-color: #3f3f3f;
+}
+
+/* --- Special White Style for the Active "All" Tag --- */
+.tag.active {
+    background-color: #ffffff;
+    color: #0f0f0f;
+}
+
+.tag.active:hover {
+    background-color: #e5e5e5;
+}
+/** videos **/
+.video_body{
+    z-index: -10;
+}
+.video{
+    height: 200px;
+    width: 95%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius: 4%;
+    position: relative;
+}
+.video:hover {
+    transform: scale(1.02);
+    z-index: 5;
+    
+    /* Uses your custom --pop-color variable! 
+       If a div doesn't have a color specified, it defaults to dark black rgba(0,0,0,0.6)
+    */
+    /* 1. Universal sleek border outline (works beautifully on dark mode layouts) */
+    border-color: rgba(255, 255, 255, 0.8); 
+    
+    /* 2. Deep, neutral drop shadow to give the card physical lift from the background */
+    box-shadow: 0px 12px 28px rgba(0, 0, 0, 0.85);
+}
+.video_time{
+    position: absolute;
+    bottom: 8px;            /* Pins it 8px from the bottom edge of the thumbnail */
+    right: 12px;            /* Pins it 12px from the right edge of the thumbnail */
+    
+    background-color: rgba(53, 52, 52, 0.8); /* Dark semi-transparent background */
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+.video1{
+    background-image: url("./imagess/image_1.avif");
+}
+.video2{
+    background-image: url("./imagess/image_2.avif");
+}
+.video3{
+    background-image: url("./imagess/image_3.avif");
+}
+.bottom{
+    display: flex;
+    justify-content: space-between;
+}
+.profile{
+    margin-top: 10px;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    
+}
+.profile1{
+    background-image: url("./prof_1.jpg");
+}
+.profile2{
+    background-image: url("./prof_2.jpg");
+}
+.profile3{
+    background-image: url("./prof_3.jpg");
+}
+.text{
+    color: white;
+    gap: 14px;
+    margin-top: 12px;
+    margin-left: 9px;
+}
+.text1{
+    font-size: 15px;
+    font-weight: bold;
+}
+.text2{
+    font-size: 13px;
+    font-weight: light;
+    color: rgb(218, 214, 214);
+}
+.dots{
+    margin-top: 10px;
+    color: white;
+    font-size: 20px;
+    margin-right: 10px;
+}
+.shorts{
+    background-color: #0f0f0f;
+   height: 420px;
+   display: grid;
+   grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+}
+.s:hover {
+    transform: scale(1.02);
+    z-index: 5;
+    
+    /* Uses your custom --pop-color variable! 
+       If a div doesn't have a color specified, it defaults to dark black rgba(0,0,0,0.6)
+    */
+    /* 1. Universal sleek border outline (works beautifully on dark mode layouts) */
+    border-color: rgba(255, 255, 255, 0.8); 
+    
+    /* 2. Deep, neutral drop shadow to give the card physical lift from the background */
+    box-shadow: 0px 12px 28px rgba(0, 0, 0, 0.85);
+}
+.shorts_iconn{
+    color: white;
+    display: flex;
+    gap: 6px;
+    font-size: 20px;
+    margin-left: 15px;
+}
+.shorts_text{
+    font-weight: 800;
+}
+.short_text{
+    color: white;
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+    gap: 5px;
+}
+.short_text1{
+    font-size: 15px;
+    font-weight: 500;
+}
+.short_text2{
+    font-size: 13px;
+    font-weight: 300;
+    font-family: Arial, Helvetica, sans-serif;
+    color: rgb(215, 212, 212);
+}
+.shorts_img1{
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    background-image: url("./shorts/short_1.avif");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.shorts_img2{
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    background-image: url("./shorts/short_2.avif");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.shorts_img3{
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    background-image: url("./shorts/short_3.avif");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.shorts_img4{
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    background-image: url("./shorts/short_4.avif");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.shorts_img5{
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    background-image: url("./shorts/short_5.avif");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.reel{
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 0px;
+    margin-left: 14px;
+}
+.title{
+    height: 50px;
+    background-color: #0f0f0f;
+
+}
+.bottom{
+    display: flex;
+    margin-bottom: 50px;
+}
+/** footer **/
+.footer{
+    height: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.me{
+    color: white;
+    margin-left: 48%;
+    font-size: 15px;
+    font-weight: 200px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    letter-spacing: 0.5px;
+}
+.me i{
+    font-size: 1.2rem;
+}
+.credits{
+    color: white;
+     margin-left: 59%;
+     font-size: 15px;
+     font-weight: 200px;
+     font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+     letter-spacing: 1px;
+}
